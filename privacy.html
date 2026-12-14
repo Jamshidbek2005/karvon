@@ -172,7 +172,11 @@
     for (var i = 0; i < all.length; i++) all[i].classList.toggle('on', all[i] === on);
     if (one) document.documentElement.lang = on.lang;
   }
-  addEventListener('hashchange', showLang);
+  // the browser scrolls to the section before the other one is hidden, which would leave the reader at its end
+  addEventListener('hashchange', function () {
+    showLang();
+    if (document.body.classList.contains('one')) scrollTo(0, 0);
+  });
   showLang();
 </script>
 </body>
